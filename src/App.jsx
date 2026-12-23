@@ -2,8 +2,8 @@ import { useEffect, useRef, useState } from 'react'
 import './App.css'
 
 function WeddingImage({ id, src, alt, className = '', eager = false, position, onClick }) {
-  const imageSrc = src || (id && id.startsWith('/') ? id : (id ? `/photo/curated/${id}.webp` : ''))
-  const fallbackSrc = id && !id.startsWith('/') && !src ? `/photo/curated/${id}.jpg` : imageSrc
+  const imageSrc = src || (id && id.startsWith('/') ? id : (id ? `/image/${id}` : ''))
+  const fallbackSrc = imageSrc
 
   return (
     <img
@@ -26,31 +26,31 @@ function WeddingImage({ id, src, alt, className = '', eager = false, position, o
 const experiences = [
   {
     number: '01',
-    title: 'Luxury Wedding Celebrations',
-    text: 'Grand, deeply personal celebrations imagined with artistry and produced without compromise.',
-    id: 'exp-luxury',
-    alt: 'Grand royal wedding celebration stage with floral architecture and circular halo',
+    title: 'Weddings & Engagements',
+    text: 'Timeless wedding and engagement photography & videography capturing every ritual, emotion, and celebration.',
+    id: '02.jpg.jpeg',
+    alt: 'Candid wedding and engagement photography',
   },
   {
     number: '02',
-    title: 'Destination Weddings',
-    text: 'Remarkable places transformed into intimate worlds that belong entirely to you.',
-    id: 'exp-destination',
-    alt: 'Hilltop destination wedding ceremony framed by mountain vistas and floral garlands',
+    title: 'Baptisms & Naming Ceremonies',
+    text: 'Warm, heartfelt coverage preserving sacred family milestones and cherished moments with loved ones.',
+    id: '03.jpg.jpeg',
+    alt: 'Baptism and naming ceremony family photography',
   },
   {
     number: '03',
-    title: 'Stage & Floral Design',
-    text: 'Immersive floral environments, sculptural stages and unforgettable first impressions.',
-    id: 'exp-stage',
-    alt: 'Signature lakefront botanical canopy mandap and stage production',
+    title: 'Corporate & Private Events',
+    text: 'Polished, reliable visual coverage for conferences, galas, private gatherings, and milestone celebrations.',
+    id: '04.jpg.jpeg',
+    alt: 'Corporate and private event photography and videography',
   },
   {
     number: '04',
-    title: 'Reception & Entertainment',
-    text: 'Atmospheric evenings where lighting, music and hospitality move in perfect rhythm.',
-    id: 'exp-reception',
-    alt: 'Heritage palace grand staircase royal wedding procession',
+    title: 'Fashion & Editorial Shoots',
+    text: 'Modern lighting, meticulous styling, and creative direction for striking fashion and portrait visuals.',
+    id: '05.jpg.jpeg',
+    alt: 'Fashion and editorial portrait photography',
   },
 ]
 
@@ -58,88 +58,88 @@ const portfolio = [
   {
     title: 'A Ceremony in Bloom',
     place: 'The Lakefront Mandap',
-    id: 'portfolio-01',
+    id: '1.jpg.jpeg',
     alt: 'Waterfront botanical mandap with mirrored reflection runway over the lake',
     shape: 'hero-tile',
   },
   {
     title: 'A Portrait of Two',
     place: 'The Royal Couple',
-    id: 'portfolio-02',
+    id: '4.jpg.jpeg',
     alt: 'Bride and groom in handcrafted royal crimson and ivory wedding couture',
     shape: 'portrait-tile',
   },
   {
     title: 'Forever, Hand in Hand',
     place: 'Garden Serenity',
-    id: 'portfolio-03',
+    id: '6.jpg.jpeg',
     alt: 'Romantic couple in traditional South Indian gold silk among lush Kerala palms',
     shape: 'portrait-tile tall-tile',
   },
   {
     title: 'Joy in Every Step',
     place: 'The Procession',
-    id: 'portfolio-04',
+    id: 'IMG_1169.JPG.jpeg',
     alt: 'Joyous couple walking down the mirrored aisle with fresh floral showers',
     shape: 'landscape-tile',
   },
   {
     title: 'Palace Elegance',
     place: 'Grand Staircase',
-    id: 'portfolio-05',
+    id: 'IMG_1172.JPG.jpeg',
     alt: 'Royal couple descending heritage palace staircase with brass balustrades',
     shape: 'small-tile',
   },
   {
     title: 'An Evening to Remember',
     place: 'The Grand Stage',
-    id: 'portfolio-06',
+    id: 'IMG_1175.JPG.jpeg',
     alt: 'Grand royal wedding stage with massive floral wall and Better Together halo',
     shape: 'wide-tile',
   },
   {
     title: 'Vows by the Sea',
     place: 'Beachside Mandap',
-    id: 'portfolio-07',
+    id: 'IMG_1177.JPG.jpeg',
     alt: 'Coastal wedding with wooden timber floral canopy overlooking ocean waves',
     shape: 'landscape-tile',
   },
   {
     title: 'Moments of Pure Joy',
     place: 'Candid Portrait',
-    id: 'portfolio-08',
+    id: 'IMG_1178.JPG.jpeg',
     alt: 'Radiant bride and groom sharing an authentic smile on their wedding celebration',
     shape: 'portrait-tile',
   },
   {
     title: 'Golden Hour Splendor',
     place: 'Sacred Mandap',
-    id: 'portfolio-09',
+    id: 'IMG_1180.JPG.jpeg',
     alt: 'Bride and groom framed through sunlit sheer golden drapes',
     shape: 'landscape-tile',
   },
   {
     title: 'Sacred Agni & Eternal Vows',
     place: 'Vedic Rituals',
-    id: 'portfolio-10',
+    id: 'IMG_1181.JPG.jpeg',
     alt: 'Traditional Hindu wedding sacred fire Agni ceremony and floral offerings',
     shape: 'portrait-tile final-tile',
   },
 ]
 
 const destinations = [
-  { name: 'Kerala', note: 'Backwater serenity', id: 'dest-kerala' },
-  { name: 'Goa', note: 'Barefoot elegance', id: 'dest-goa' },
-  { name: 'Rajasthan', note: 'Heritage grandeur', id: 'dest-rajasthan' },
-  { name: 'Udaipur', note: 'Palace romance', id: 'dest-udaipur' },
-  { name: 'Beyond', note: 'International destinations', id: 'dest-beyond' },
+  { name: 'Kerala', note: 'Backwater serenity', id: 'IMG_1182.JPG.jpeg' },
+  { name: 'Goa', note: 'Barefoot elegance', id: 'IMG_1184.JPG.jpeg' },
+  { name: 'Rajasthan', note: 'Heritage grandeur', id: 'IMG_1186.JPG.jpeg' },
+  { name: 'Udaipur', note: 'Palace romance', id: 'IMG_1187.JPG.jpeg' },
+  { name: 'Beyond', note: 'International destinations', id: 'IMG_1188.JPG.jpeg' },
 ]
 
 const process = [
-  ['01', 'Discover', 'Understanding your dreams, your story and the atmosphere you want to create.'],
-  ['02', 'Design', 'Shaping every visual, sensory and emotional layer of your wedding experience.'],
-  ['03', 'Plan', 'Perfecting each detail through calm expertise, care and uncompromising precision.'],
-  ['04', 'Celebrate', 'Bringing everything to life so you can be completely present in the moment.'],
+  ['01', 'Connect', 'Understanding your story, your personalities and the moments that matter most to you.'],
+  ['02', 'Plan', 'Scouting light, timelines and locations so every frame feels effortless and unhurried.'],
+  ['03', 'Capture', 'Documenting every glance, ritual and celebration with calm presence and artistic precision.'],
+  ['04', 'Preserve', 'Curating hand-edited galleries, heirloom albums and films crafted to last generations.'],
 ]
 
 function Arrow({ diagonal = false }) {
@@ -162,173 +162,56 @@ function InstagramIcon() {
 
 const weddingVideos = [
   {
-    id: 'craft-wedding-reel',
+    id: 'live-hl-wedd',
     title: 'A Floral Symphony',
     subtitle: 'Signature Mandap & Stage Production',
     category: 'Stage & Decor',
     duration: '0:27',
-    src: '/media/craft-wedding-reel.mp4',
-    poster: '/media/posters/craft-wedding-reel.webp',
+    src: '/video/@LIVE%20HL%20WEDD.mp4',
+    poster: '/video/film-1.jpg',
     aspect: 'portrait',
     badge: 'Mandap Design',
     description: 'Immersive floral architecture, sculptural stage elements and warm ambient lighting designed to frame sacred wedding moments.',
     highlights: ['Bespoke Floral Arches', 'Ambient Stage Lighting', 'Symphonic Decor Composition']
   },
   {
-    id: 'IMG_4756',
-    title: 'Sparks & Celebration',
-    subtitle: 'Daniya & Maathan Grand Entry',
-    category: 'Grand Entrances',
-    duration: '0:32',
-    src: '/media/IMG_4756.mp4',
-    poster: '/media/posters/IMG_4756.webp',
-    aspect: 'portrait',
-    badge: 'Pyro Entrance',
-    description: 'Euphoric energy and sheer joy as cold pyrotechnic sparklers illuminate the reception entrance for Daniya & Maathan surrounded by dancing family and friends.',
-    highlights: ['Cold Pyrotechnics (Sparklers)', 'Choreographed Procession', 'High-Energy Music Coordination']
-  },
-  {
-    id: 'IMG_2968',
-    title: 'The Imperial Stage',
-    subtitle: 'Opulent Architectural Stagecraft',
-    category: 'Stage & Decor',
-    duration: '0:37',
-    src: '/media/IMG_2968.mp4',
-    poster: '/media/posters/IMG_2968.webp',
-    aspect: 'portrait',
-    badge: 'Royal Stage',
-    description: 'A grand multi-tiered royal wedding stage with crystal chandeliers, intricate jaali work backdrops, and cascading flower arrangements.',
-    highlights: ['Tiered Royal Platform', 'Crystal Chandeliers', 'Intricate Jaali Backdrop']
-  },
-  {
-    id: 'IMG_8511',
-    title: 'Sacred Vows & Agni',
-    subtitle: 'Vedic Ceremonial Traditions',
+    id: 'traditional-svd-ps3',
+    title: 'Sacred Vows & Traditions',
+    subtitle: 'Traditional Ceremonial Heritage',
     category: 'Rituals & Traditions',
-    duration: '1:47',
-    src: '/media/IMG_8511_web.mp4',
-    poster: '/media/posters/IMG_8511.webp',
-    aspect: 'landscape',
-    badge: 'Vedic Rituals',
-    description: 'The profound beauty of traditional rituals: the sacred fire (havan), decorated kalash, turmeric offerings, and Vedic rites captured with cinematic reverence.',
-    highlights: ['Sacred Fire (Havan) Altar', 'Traditional Kalash & Flowers', 'Vedic Puja Decor']
+    duration: '0:45',
+    src: '/video/treditional%20%20SVD%20%20PS3.mp4',
+    poster: '/video/film-3.jpg',
+    aspect: 'portrait',
+    badge: 'Traditional Rituals',
+    description: 'The profound beauty of traditional rituals, sacred blessings, and timeless cultural ceremonies captured with cinematic reverence.',
+    highlights: ['Traditional Ceremony Decor', 'Cultural Processions', 'Timeless Rituals']
   },
   {
-    id: 'IMG_0414',
+    id: 'IMG_9931',
     title: 'Portraits in Grace',
     subtitle: 'Couple Scenography & Elegance',
     category: 'Couple Stories',
-    duration: '0:23',
-    src: '/media/IMG_0414.mp4',
-    poster: '/media/posters/IMG_0414.webp',
-    aspect: 'portrait',
-    badge: 'Couple Portrait',
-    description: 'Timeless romance captured against lush pastel floral walls, soft candelabra glows, and impeccable styling in white tuxedo and crystalline gown.',
-    highlights: ['Pastel Floral Wall', 'Candelabra Scenography', 'Bespoke Seating Lounges']
-  },
-  {
-    id: 'IMG_0459',
-    title: 'The Royal Bridal Procession',
-    subtitle: 'Heritage Bridal Entry',
-    category: 'Rituals & Traditions',
-    duration: '1:05',
-    src: '/media/IMG_0459_web.mp4',
-    poster: '/media/posters/IMG_0459.webp',
-    aspect: 'portrait',
-    badge: 'Bridal Entry',
-    description: 'The bride walks gracefully under an ornate floral canopy and umbrella, accompanied by loved ones in an emotional and regal procession.',
-    highlights: ['Handcrafted Floral Canopy', 'Traditional Accompanying Attendants', 'Emotional Family Moments']
-  },
-  {
-    id: 'IMG_0737',
-    title: 'The Story Wall & Glass Marquee',
-    subtitle: 'Illuminated Welcome Installation',
-    category: 'Stage & Decor',
-    duration: '0:47',
-    src: '/media/IMG_0737.mp4',
-    poster: '/media/posters/IMG_0737.webp',
-    aspect: 'portrait',
-    badge: 'Welcome Concept',
-    description: 'An expansive illuminated folding screen detailing the couple’s journey, set on green lawns inside a fairy-lit transparent marquee.',
-    highlights: ['Illuminated Accordion Storyboard', 'Transparent Starlight Marquee', 'Bespoke Meadow Florals']
-  },
-  {
-    id: 'IMG_9987',
-    title: 'The Classic Vintage Arrival',
-    subtitle: 'Bridal Arrival & Escort',
-    category: 'Couple Stories',
     duration: '0:35',
-    src: '/media/IMG_9987.mp4',
-    poster: '/media/posters/IMG_9987.webp',
+    src: '/video/IMG_9931.MP4',
+    poster: '/video/film-4.jpg',
     aspect: 'portrait',
-    badge: 'Vintage Arrival',
-    description: 'A picture-perfect arrival: lace gown, white calla lilies and tulips, vintage automobile, and the groom gently escorting his bride.',
-    highlights: ['Vintage Automobile Entrance', 'Fresh Calla Lily & Tulip Bouquet', 'Candid Emotional Moments']
+    badge: 'Couple Story',
+    description: 'Timeless romance captured against lush floral installations, warm ambient glows, and impeccable wedding styling.',
+    highlights: ['Bespoke Floral Backdrop', 'Candid Couple Moments', 'Curated Styling']
   },
   {
-    id: 'IMG_2758',
-    title: 'Velvet Arch & Candelabras',
-    subtitle: 'Regal Foyer & Entrance Styling',
-    category: 'Stage & Decor',
-    duration: '0:27',
-    src: '/media/IMG_2758.mp4',
-    poster: '/media/posters/IMG_2758.webp',
-    aspect: 'portrait',
-    badge: 'Entrance Arch',
-    description: 'Deep crimson velvet drapery, antique Persian carpet, towering brass candelabras, and sculpted red rose pillars greeting arriving guests.',
-    highlights: ['Persian Carpet Runway', 'Brass Multi-Tier Candelabras', 'Sculpted Red Florals']
-  },
-  {
-    id: 'IMG_9239',
-    title: 'Under the Spotlight',
-    subtitle: 'First Dance & Evening Entry',
-    category: 'Grand Entrances',
-    duration: '0:20',
-    src: '/media/IMG_9239.mp4',
-    poster: '/media/posters/IMG_9239.webp',
-    aspect: 'portrait',
-    badge: 'Spotlight Entry',
-    description: 'Dramatic pin-spot lighting cuts through the evening darkness as the newlyweds enter with a spontaneous spin and celebration.',
-    highlights: ['Pin-Spot Theatrical Lighting', 'Romantic Couple Spin', 'Evening Gala Entrance']
-  },
-  {
-    id: 'IMG_1060',
-    title: 'Origami Cranes in Bloom',
-    subtitle: 'Artisanal Suspended Ceiling',
-    category: 'Stage & Decor',
+    id: 'IMG_9932',
+    title: 'Evening Gala & Celebration',
+    subtitle: 'Reception Scenography & Atmosphere',
+    category: 'Reception & Gala',
     duration: '0:30',
-    src: '/media/IMG_1060.mp4',
-    poster: '/media/posters/IMG_1060.webp',
+    src: '/video/IMG_9932.MP4',
+    poster: '/video/film-5.jpg',
     aspect: 'portrait',
-    badge: 'Art Installation',
-    description: 'Thousands of handcrafted paper cranes gracefully cascading among fresh white and blush garden roses in a floating canopy installation.',
-    highlights: ['Handmade Origami Art', 'Suspended Botanical Canopy', 'Dreamlike Atmosphere']
-  },
-  {
-    id: 'IMG_4757',
-    title: 'After-Hours Ecstasy',
-    subtitle: 'Intelligent Lighting & Dance Floor',
-    category: 'Reception & Gala',
-    duration: '0:38',
-    src: '/media/IMG_4757.mp4',
-    poster: '/media/posters/IMG_4757.webp',
-    aspect: 'portrait',
-    badge: 'Dance Floor',
-    description: 'A vibrant after-party with laser effects, responsive stage lighting, and an electric atmosphere that keeps guests celebrating late into the night.',
-    highlights: ['Dynamic Laser & Color Wash', 'Live DJ Production', 'Club-Grade Sound Reinforcement']
-  },
-  {
-    id: 'IMG_0580',
-    title: 'The Crimson Ballroom',
-    subtitle: 'Evening Banquet Scenography',
-    category: 'Reception & Gala',
-    duration: '0:13',
-    src: '/media/IMG_0580.mp4',
-    poster: '/media/posters/IMG_0580.webp',
-    aspect: 'portrait',
-    badge: 'Ballroom Design',
-    description: 'An intimate candlelit dining room draped in deep burgundy velour with warm glowing bell lamps, floral runners, and refined banquet place settings.',
-    highlights: ['Burgundy Velvet Drapes', 'Glow Bell Pendant Lamps', 'Intimate Dining Atmosphere']
+    badge: 'Reception Gala',
+    description: 'An atmospheric evening celebration glowing with warm lighting, floral runners, and joyful moments on the dance floor.',
+    highlights: ['Ambient Lighting Design', 'Evening Reception Decor', 'Celebration Atmosphere']
   }
 ]
 
@@ -345,225 +228,188 @@ const featuredBrandFilms = [
   {
     title: 'A Floral Symphony',
     tag: 'Mandap & Stage',
-    src: '/media/craft-wedding-reel.mp4',
-    poster: '/media/posters/craft-wedding-reel.webp',
-    number: 'CRAFT / 001',
+    src: '/video/@LIVE%20HL%20WEDD.mp4',
+    poster: '/video/film-1.jpg',
+    number: 'PS THREE / 001',
     description: 'Floral stagecraft & ambient lighting',
-    fullVideoId: 'craft-wedding-reel',
+    fullVideoId: 'live-hl-wedd',
   },
   {
-    title: 'The Imperial Stage',
-    tag: 'Imperial Stage',
-    src: '/media/IMG_2968.mp4',
-    poster: '/media/posters/IMG_2968.webp',
-    number: 'CRAFT / 002',
-    description: 'Crystal chandeliers & multi-tier royal stage',
-    fullVideoId: 'IMG_2968',
+    title: 'Sacred Vows & Traditions',
+    tag: 'Traditional Rituals',
+    src: '/video/treditional%20%20SVD%20%20PS3.mp4',
+    poster: '/video/film-3.jpg',
+    number: 'PS THREE / 002',
+    description: 'Traditional ceremonies & timeless rituals',
+    fullVideoId: 'traditional-svd-ps3',
   },
   {
-    title: 'Sparks & Celebration',
-    tag: 'Pyro Grand Entry',
-    src: '/media/IMG_4756.mp4',
-    poster: '/media/posters/IMG_4756.webp',
-    number: 'CRAFT / 003',
-    description: 'Daniya & Maathan · Cold pyro sparkler entry',
-    fullVideoId: 'IMG_4756',
+    title: 'Portraits in Grace',
+    tag: 'Couple Story',
+    src: '/video/IMG_9931.MP4',
+    poster: '/video/film-4.jpg',
+    number: 'PS THREE / 003',
+    description: 'Couple scenography & candid elegance',
+    fullVideoId: 'IMG_9931',
   },
   {
-    title: 'The Royal Bridal Procession',
-    tag: 'Bridal Walk',
-    src: '/media/IMG_0459_web.mp4',
-    poster: '/media/posters/IMG_0459.webp',
-    number: 'CRAFT / 004',
-    description: 'Handcrafted floral umbrella procession',
-    fullVideoId: 'IMG_0459',
-  },
-  {
-    title: 'Sacred Vows & Agni',
-    tag: 'Vedic Rituals',
-    src: '/media/IMG_8511_web.mp4',
-    poster: '/media/posters/IMG_8511.webp',
-    number: 'CRAFT / 005',
-    description: 'Sacred fire rites & timeless rituals',
-    fullVideoId: 'IMG_8511',
+    title: 'Evening Gala & Celebration',
+    tag: 'Reception Gala',
+    src: '/video/IMG_9932.MP4',
+    poster: '/video/film-5.jpg',
+    number: 'PS THREE / 004',
+    description: 'Reception lighting & evening atmosphere',
+    fullVideoId: 'IMG_9932',
   },
 ]
 
 const timelessMemories = [
   {
     id: 'marquee-01',
-    src: '/photo/marquee/marquee-01.webp',
-    fallback: '/photo/marquee/marquee-01.jpg',
-    alt: 'Royal bride in embroidered red lehenga with groom in ivory sherwani',
+    src: '/image/IMG_1189.JPG.jpeg',
+    fallback: '/image/IMG_1189.JPG.jpeg',
+    alt: 'Royal wedding celebration portrait',
   },
   {
     id: 'marquee-02',
-    src: '/photo/marquee/marquee-02.webp',
-    fallback: '/photo/marquee/marquee-02.jpg',
-    alt: 'Couple on grand heritage golden staircase',
+    src: '/image/IMG_1190.JPG.jpeg',
+    fallback: '/image/IMG_1190.JPG.jpeg',
+    alt: 'Couple celebration moment',
   },
   {
     id: 'marquee-03',
-    src: '/photo/marquee/marquee-03.webp',
-    fallback: '/photo/marquee/marquee-03.jpg',
-    alt: 'Intimate bridal embrace and royal jewellery',
+    src: '/image/IMG_1191.JPG.jpeg',
+    fallback: '/image/IMG_1191.JPG.jpeg',
+    alt: 'Intimate bridal portrait and wedding couture',
   },
   {
     id: 'marquee-04',
-    src: '/photo/marquee/marquee-04.webp',
-    fallback: '/photo/marquee/marquee-04.jpg',
-    alt: 'Radiant bride portrait with floral wedding backdrop',
+    src: '/image/IMG_1192.JPG.jpeg',
+    fallback: '/image/IMG_1192.JPG.jpeg',
+    alt: 'Radiant couple with floral wedding backdrop',
   },
   {
     id: 'marquee-05',
-    src: '/photo/marquee/marquee-05.webp',
-    fallback: '/photo/marquee/marquee-05.jpg',
-    alt: 'Couple romantic portrait in royal wedding attire',
+    src: '/image/IMG_1193.JPG.jpeg',
+    fallback: '/image/IMG_1193.JPG.jpeg',
+    alt: 'Romantic wedding portrait',
   },
   {
     id: 'marquee-06',
-    src: '/photo/marquee/marquee-06.webp',
-    fallback: '/photo/marquee/marquee-06.jpg',
-    alt: 'Waterfront floral canopy mandap celebration',
+    src: '/image/IMG_1194.JPG.jpeg',
+    fallback: '/image/IMG_1194.JPG.jpeg',
+    alt: 'Floral canopy mandap celebration',
   },
   {
     id: 'marquee-07',
-    src: '/photo/marquee/marquee-07.webp',
-    fallback: '/photo/marquee/marquee-07.jpg',
-    alt: 'Auspicious sacred mangalsutra wedding moment',
+    src: '/image/IMG_1195.JPG.jpeg',
+    fallback: '/image/IMG_1195.JPG.jpeg',
+    alt: 'Auspicious wedding ceremony moment',
   },
   {
     id: 'marquee-08',
-    src: '/photo/marquee/marquee-08.webp',
-    fallback: '/photo/marquee/marquee-08.jpg',
-    alt: 'Sacred sindoor blessing tradition',
+    src: '/image/WhatsApp%20Image%202026-12-23%20at%2010.46.19%20AM.jpeg',
+    fallback: '/image/WhatsApp%20Image%202026-12-23%20at%2010.46.19%20AM.jpeg',
+    alt: 'Traditional wedding blessing',
   },
   {
     id: 'marquee-09',
-    src: '/photo/marquee/marquee-09.webp',
-    fallback: '/photo/marquee/marquee-09.jpg',
-    alt: 'Traditional ceremony under lotus buds and brass lamps',
+    src: '/image/WhatsApp%20Image%202026-12-23%20at%2010.46.20%20AM.jpeg',
+    fallback: '/image/WhatsApp%20Image%202026-12-23%20at%2010.46.20%20AM.jpeg',
+    alt: 'Traditional ceremony under floral decor',
   },
   {
     id: 'marquee-10',
-    src: '/photo/marquee/marquee-10.webp',
-    fallback: '/photo/marquee/marquee-10.jpg',
-    alt: 'Hilltop destination wedding ceremony in Kerala',
+    src: '/image/WhatsApp%20Image%202026-12-23%20at%2010.46.20%20AM%20(1).jpeg',
+    fallback: '/image/WhatsApp%20Image%202026-12-23%20at%2010.46.20%20AM%20(1).jpeg',
+    alt: 'Destination wedding ceremony celebration',
   },
   {
     id: 'marquee-11',
-    src: '/photo/marquee/marquee-11.webp',
-    fallback: '/photo/marquee/marquee-11.jpg',
-    alt: 'Christian wedding vows in white bridal gown',
+    src: '/image/WhatsApp%20Image%202026-12-23%20at%2010.46.22%20AM.jpeg',
+    fallback: '/image/WhatsApp%20Image%202026-12-23%20at%2010.46.22%20AM.jpeg',
+    alt: 'Wedding vows and celebration',
   },
   {
     id: 'marquee-12',
-    src: '/photo/marquee/marquee-12.webp',
-    fallback: '/photo/marquee/marquee-12.jpg',
-    alt: 'Cliffside mandap framed by mountain vistas',
+    src: '/image/WhatsApp%20Image%202026-12-23%20at%2010.46.24%20AM.jpeg',
+    fallback: '/image/WhatsApp%20Image%202026-12-23%20at%2010.46.24%20AM.jpeg',
+    alt: 'Signature wedding stage and decor',
   },
 ]
 
 const heroMediaSlides = [
-  // 01. IMAGE
   {
     type: 'image',
     id: 'hero-media-01',
-    src: '/photo/hero/hero-01.webp',
-    fallbackSrc: '/photo/hero/hero-01.jpg',
-    title: 'Waterfront Floral Mandap & Mirrored Aisle',
-    subtitle: 'Lakeside Destination Wedding Production',
-    focalPoint: '50% 60%',
+    src: '/homepage/WhatsApp%20Image%202026-12-23%20at%2010.46.19%20AM.jpeg',
+    fallbackSrc: '/homepage/WhatsApp%20Image%202026-12-23%20at%2010.46.19%20AM.jpeg',
+    title: 'Signature Wedding Celebration',
+    subtitle: 'PS Three Wedding Stories',
+    focalPoint: '50% 78%',
   },
-  // 02. VIDEO
   {
-    type: 'video',
+    type: 'image',
     id: 'hero-media-02',
-    src: '/media/IMG_8511_web.mp4',
-    poster: '/media/posters/IMG_8511_web.webp',
-    title: 'Sacred Vows & Vedic Agni Traditions',
-    subtitle: 'Live Wedding Film · Holy Fire Ceremony',
-    focalPoint: 'center 48%',
+    src: '/homepage/WhatsApp%20Image%202026-12-23%20at%2010.46.20%20AM.jpeg',
+    fallbackSrc: '/homepage/WhatsApp%20Image%202026-12-23%20at%2010.46.20%20AM.jpeg',
+    title: 'Timeless Moments & Traditions',
+    subtitle: 'PS Three Wedding Stories',
+    focalPoint: '50% 78%',
   },
-  // 03. IMAGE
   {
     type: 'image',
     id: 'hero-media-03',
-    src: '/photo/hero/hero-02.webp',
-    fallbackSrc: '/photo/hero/hero-02.jpg',
-    title: 'Grand Royal Floral Stage Production',
-    subtitle: 'Bespoke Floral Wall & Halo Architecture',
-    focalPoint: '50% 50%',
+    src: '/homepage/WhatsApp%20Image%202026-12-23%20at%2010.46.20%20AM%20(1).jpeg',
+    fallbackSrc: '/homepage/WhatsApp%20Image%202026-12-23%20at%2010.46.20%20AM%20(1).jpeg',
+    title: 'Grand Floral Architecture',
+    subtitle: 'PS Three Wedding Stories',
+    focalPoint: '50% 78%',
   },
-  // 04. VIDEO
   {
-    type: 'video',
+    type: 'image',
     id: 'hero-media-04',
-    src: '/media/craft-wedding-reel.mp4',
-    poster: '/media/posters/craft-wedding-reel.webp',
-    title: 'A Floral Symphony',
-    subtitle: 'Live Wedding Film · Signature Stage Production',
-    focalPoint: 'center 48%',
+    src: '/homepage/WhatsApp%20Image%202026-12-23%20at%2010.46.22%20AM.jpeg',
+    fallbackSrc: '/homepage/WhatsApp%20Image%202026-12-23%20at%2010.46.22%20AM.jpeg',
+    title: 'Bespoke Stage & Decor',
+    subtitle: 'PS Three Wedding Stories',
+    focalPoint: '50% 78%',
   },
-  // 05. IMAGE
   {
     type: 'image',
     id: 'hero-media-05',
-    src: '/photo/hero/hero-03.webp',
-    fallbackSrc: '/photo/hero/hero-03.jpg',
-    title: 'Golden Drapes Couple Romance',
-    subtitle: 'Sunlit Royal Wedding Portrait',
-    focalPoint: '50% 30%',
+    src: '/homepage/WhatsApp%20Image%202026-12-23%20at%2010.46.24%20AM.jpeg',
+    fallbackSrc: '/homepage/WhatsApp%20Image%202026-12-23%20at%2010.46.24%20AM.jpeg',
+    title: 'Celebrations with Soul',
+    subtitle: 'PS Three Wedding Stories',
+    focalPoint: '50% 78%',
   },
-  // 06. VIDEO
   {
-    type: 'video',
+    type: 'image',
     id: 'hero-media-06',
-    src: '/media/IMG_4756.mp4',
-    poster: '/media/posters/IMG_4756.webp',
-    title: 'Sparks & Celebration — Cold Pyro Entry',
-    subtitle: 'Live Wedding Film · Grand Evening Arrival',
-    focalPoint: 'center 48%',
+    src: '/homepage/WhatsApp%20Image%202026-12-23%20at%2010.46.26%20AM.jpeg',
+    fallbackSrc: '/homepage/WhatsApp%20Image%202026-12-23%20at%2010.46.26%20AM.jpeg',
+    title: 'Royal Wedding Elegance',
+    subtitle: 'PS Three Wedding Stories',
+    focalPoint: '50% 78%',
   },
-  // 07. IMAGE
   {
     type: 'image',
     id: 'hero-media-07',
-    src: '/photo/hero/hero-04.webp',
-    fallbackSrc: '/photo/hero/hero-04.jpg',
-    title: 'Lakefront Floating Mandap Stage',
-    subtitle: 'Cascading Botanical Canopy',
-    focalPoint: '50% 45%',
+    src: '/homepage/WhatsApp%20Image%202026-12-23%20at%2010.46.27%20AM.jpeg',
+    fallbackSrc: '/homepage/WhatsApp%20Image%202026-12-23%20at%2010.46.27%20AM.jpeg',
+    title: 'Intimate Moments & Joy',
+    subtitle: 'PS Three Wedding Stories',
+    focalPoint: '50% 78%',
   },
-  // 08. VIDEO
-  {
-    type: 'video',
-    id: 'hero-media-08',
-    src: '/media/IMG_2758.mp4',
-    poster: '/media/posters/IMG_2758.webp',
-    title: 'Mandap Architecture & Stagecraft in Motion',
-    subtitle: 'Live Wedding Film · Bespoke Stage Production',
-    focalPoint: 'center 48%',
-  },
-  // 09. IMAGE
   {
     type: 'image',
-    id: 'hero-media-09',
-    src: '/photo/hero/hero-07.webp',
-    fallbackSrc: '/photo/hero/hero-07.jpg',
-    title: 'Palace Grand Staircase Entrance',
-    subtitle: 'Heritage Royal Procession',
-    focalPoint: '50% 40%',
-  },
-  // 10. VIDEO
-  {
-    type: 'video',
-    id: 'hero-media-10',
-    src: '/media/IMG_0414.mp4',
-    poster: '/media/posters/IMG_0414.webp',
-    title: 'Craft Signature Wedding Celebration',
-    subtitle: 'Live Wedding Film · Energy & Atmosphere',
-    focalPoint: 'center 48%',
+    id: 'hero-media-08',
+    src: '/homepage/WhatsApp%20Image%202026-12-23%20at%2010.46.29%20AM.jpeg',
+    fallbackSrc: '/homepage/WhatsApp%20Image%202026-12-23%20at%2010.46.29%20AM.jpeg',
+    title: 'Evening Gala & Celebration',
+    subtitle: 'PS Three Wedding Stories',
+    focalPoint: '50% 78%',
   },
 ]
 
@@ -1120,7 +966,7 @@ export default function App() {
     e.preventDefault()
     setPlannerSubmitted(true)
     const text = encodeURIComponent(
-      `Hello Craft Event Management! I would like to plan our wedding.\n` +
+      `Hello PS Three Wedding Stories! I would like to plan our wedding.\n` +
       `Names: ${formData.names}\n` +
       `Phone: ${formData.phone}\n` +
       `Email: ${formData.email}\n` +
@@ -1130,24 +976,25 @@ export default function App() {
       `Date: ${formData.date}\n` +
       `Notes: ${formData.message}`
     )
-    window.open(`https://wa.me/919995000000?text=${text}`, '_blank')
+    window.open(`https://wa.me/917306152083?text=${text}`, '_blank')
   }
 
   return (
     <main>
       {/* 01. NAVIGATION */}
       <header className={`site-header ${scrolled || menuOpen ? 'site-header--solid' : ''}`}>
-        <a href="#home" className="brand" aria-label="Craft Event Management home">
-          CRAFT
-          <span>EVENT MANAGEMENT</span>
+        <a href="#home" className="brand" aria-label="PS Three Wedding Stories home">
+          <img
+            src="/image/ps-three-logo.png"
+            alt="PS Three Wedding Stories"
+            className="brand-logo"
+          />
         </a>
         <nav className={`nav ${menuOpen ? 'nav--open' : ''}`} aria-label="Main navigation">
           {[
             { label: 'Home', href: '#home' },
             { label: 'About', href: '#about' },
-            { label: 'Films & Reels', href: '#wedding-films' },
-            { label: 'Experiences', href: '#experiences' },
-            { label: 'Our Stories', href: '#our-stories' },
+            { label: 'Portfolio', href: '#wedding-films' },
             { label: 'Destinations', href: '#destinations' },
             { label: 'Contact', href: '#contact' },
           ].map((item) => (
@@ -1181,7 +1028,7 @@ export default function App() {
         className="hero hero--slider"
         onMouseEnter={() => setHeroPaused(true)}
         onMouseLeave={() => setHeroPaused(false)}
-        aria-label="Craft Event Management Signature Celebrations"
+        aria-label="PS Three Wedding Stories Signature Celebrations"
       >
         {/* Background Alternating Slides (1 Image after 1 Video continuously) */}
         <div className="hero-slides" aria-live="polite">
@@ -1271,30 +1118,30 @@ export default function App() {
       <section id="about" className="intro intro--redesign section">
         <div className="intro-collage scroll-reveal">
           <WeddingImage
-            id="about-main"
+            src="/image/WhatsApp%20Image%202026-12-23%20at%2010.46.26%20AM.jpeg"
             alt="Ananthu and Nidushi royal wedding celebration"
             className="intro-main"
           />
           <WeddingImage
-            id="about-detail"
+            src="/image/WhatsApp%20Image%202026-12-23%20at%2010.46.27%20AM.jpeg"
             alt="Handcrafted bridal floral artistry and intricate embroidery"
             className="intro-detail"
           />
           <span>Celebrations with soul</span>
         </div>
         <div className="intro-copy scroll-reveal reveal-delay">
-          <p className="eyebrow">The Craft philosophy</p>
+          <p className="eyebrow">About PSTHREE Wedding Stories</p>
           <h2>
             Where Beautiful Celebrations Become <em>Timeless Memories.</em>
           </h2>
           <p className="lead">
-            At Craft, we bring together creativity, thoughtful planning and exceptional event production to transform your wedding vision into an unforgettable celebration.
+            PSTHREE Wedding Stories is a professional photography and videography studio specializing in weddings, engagements, baptisms, naming ceremonies, corporate and private events, and fashion shoots.
           </p>
           <p>
-            Every setting, flower, light and guest experience is considered as part of one extraordinary story—yours.
+            With a skilled team, modern equipment, and a meticulous approach to every project, we deliver high-quality visuals with consistency and attention to detail. From planning to final delivery, we are committed to a seamless and reliable experience for every client.
           </p>
           <a className="text-link" href="#experiences">
-            Discover our craft <Arrow />
+            Discover our story <Arrow />
           </a>
         </div>
       </section>
@@ -1314,14 +1161,14 @@ export default function App() {
       </section>
 
       {/* CINEMATIC WEDDING FILMS & REELS SHOWCASE */}
-      <section id="wedding-films" className="wedding-films section" aria-label="Craft wedding films and celebration reels">
+      <section id="wedding-films" className="wedding-films section" aria-label="PS Three wedding films and celebration reels">
         <div className="films-heading scroll-reveal">
           <p className="eyebrow">Cinematic Wedding Films & Reels</p>
           <h2>
             Moments in Motion.<br /><em>Stories That Breathe.</em>
           </h2>
           <p className="films-lead">
-            Experience the unfiltered energy, grand entrances, sacred rituals and bespoke stagecraft captured live across our signature celebrations.
+            Experience the unfiltered energy, candid emotion, sacred rituals and timeless frames captured live across our signature weddings.
           </p>
         </div>
 
@@ -1496,14 +1343,14 @@ export default function App() {
       </section>
 
       {/* BRAND FILM — BEHIND THE CELEBRATION */}
-      <section className="brand-film section" aria-label="A Craft wedding transformation">
+      <section className="brand-film section" aria-label="A PS Three wedding transformation">
         <div className="brand-film-copy scroll-reveal">
           <p className="eyebrow">Behind the celebration</p>
           <h2>
             The Beauty Is<br />in Every <em>Detail.</em>
           </h2>
           <p>
-            From the first floral stem to the final glow of the stage, watch real Craft wedding celebrations come together with intention, artistry and care.
+            From the quiet morning preparations to the final dance under the stars, watch real PS Three wedding stories unfold in motion.
           </p>
 
           {/* Film Selector Pills */}
@@ -1585,7 +1432,7 @@ export default function App() {
           </div>
           <div className="film-accent">
             <WeddingImage
-              src="/photo/curated/accent-waterfront.webp?v=5"
+              src="/image/WhatsApp%20Image%202026-12-23%20at%2010.46.29%20AM.jpeg"
               alt="Bespoke waterfront floral canopy, royal couple and traditional brass deepams"
             />
           </div>
@@ -1593,17 +1440,17 @@ export default function App() {
         </div>
       </section>
 
-      {/* 04. THE ART OF WEDDING EXPERIENCES */}
+      {/* 04. THE ART OF WEDDING PHOTOGRAPHY */}
       <section id="experiences" className="experiences experiences--editorial section">
         <div className="section-heading section-heading--split scroll-reveal">
           <div>
-            <p className="eyebrow">The art of weddings</p>
+            <p className="eyebrow">The art of wedding photography</p>
             <h2>
-              Celebrations Beyond<br /><em>Expectations.</em>
+              Frames Beyond<br /><em>Expectations.</em>
             </h2>
           </div>
           <p>
-            From the atmosphere of the first welcome to the energy of the final dance, we create weddings that are seen, felt and remembered.
+            From the quiet anticipation of getting ready to the energy of the final dance, we capture weddings that are seen, felt and remembered.
           </p>
         </div>
         <div className="editorial-experiences">
@@ -1640,7 +1487,7 @@ export default function App() {
           {portfolio.map((story, index) => (
             <article
               className={`portfolio-item ${story.shape} scroll-reveal`}
-              key={`${story.title}-${index}`}
+              key={`${story.id}-${index}`}
             >
               <div
                 onClick={() => setActiveStory(story)}
@@ -1650,14 +1497,6 @@ export default function App() {
               >
                 <div className="portfolio-image">
                   <WeddingImage id={story.id} alt={story.alt} />
-                  <span className="portfolio-index">{String(index + 1).padStart(2, '0')}</span>
-                </div>
-                <div className="portfolio-caption">
-                  <div>
-                    <span>{story.place}</span>
-                    <h3>{story.title}</h3>
-                  </div>
-                  <Arrow diagonal />
                 </div>
               </div>
             </article>
@@ -1675,7 +1514,7 @@ export default function App() {
       {/* 06. GRAND WEDDING MOMENTS */}
       <section className="grand-moment">
         <WeddingImage
-          id="grand-moment"
+          id="04.jpg.jpeg"
           alt="Panoramic lakefront mandap with mirrored reflection runway"
         />
         <div className="grand-moment-overlay" />
@@ -1685,7 +1524,7 @@ export default function App() {
             Designed to Take<br />Your Breath <em>Away.</em>
           </h2>
           <p>
-            From the smallest details to the grandest celebrations, every moment is thoughtfully crafted.
+            From the quietest glances to the grandest celebrations, every photograph is thoughtfully composed.
           </p>
         </div>
       </section>
@@ -1700,34 +1539,24 @@ export default function App() {
             </h2>
           </div>
           <p>
-            Palaces, coastlines and places beyond imagination—each destination becomes an unforgettable part of your story.
+            Palaces, coastlines and places beyond imagination—each destination becomes a timeless backdrop for your story.
           </p>
         </div>
         <div className="destination-mosaic">
           {destinations.map((destination, index) => (
             <div
               className={`destination-card destination-card--${index + 1} scroll-reveal`}
-              onClick={() => {
-                setFormData((prev) => ({ ...prev, destination: destination.name }))
-                setPlannerOpen(true)
-              }}
-              key={destination.name}
+              onClick={() => setActiveStory({ id: destination.id, title: 'Wedding Photography', alt: 'PS Three Wedding Stories' })}
+              key={destination.id}
               role="button"
               tabIndex={0}
               onKeyDown={(e) => {
                 if (e.key === 'Enter') {
-                  setFormData((prev) => ({ ...prev, destination: destination.name }))
-                  setPlannerOpen(true)
+                  setActiveStory({ id: destination.id, title: 'Wedding Photography', alt: 'PS Three Wedding Stories' })
                 }
               }}
             >
-              <WeddingImage id={destination.id} alt={`${destination.name} destination wedding setting`} />
-              <div className="destination-card-overlay" />
-              <span>0{index + 1}</span>
-              <div>
-                <p>{destination.note}</p>
-                <h3>{destination.name}</h3>
-              </div>
+              <WeddingImage id={destination.id} alt="PS Three Wedding Stories photography" />
             </div>
           ))}
         </div>
@@ -1738,7 +1567,7 @@ export default function App() {
         <div className="section-heading scroll-reveal">
           <p className="eyebrow">Our approach</p>
           <h2>
-            Your Vision.<br /><em>Our Craft.</em>
+            Your Vision.<br /><em>Our Passion.</em>
           </h2>
         </div>
         <div className="process-grid">
@@ -1756,7 +1585,7 @@ export default function App() {
       {/* 09. FINAL CINEMATIC CTA */}
       <section id="contact" className="contact-cta contact-cta--redesign">
         <WeddingImage
-          id="contact-cta"
+          id="05.jpg.jpeg"
           alt="Atmospheric evening wedding celebration glowing under ambient lighting"
         />
         <div className="contact-overlay" />
@@ -1776,12 +1605,12 @@ export default function App() {
             Start planning your wedding
           </button>
           <div className="quick-contact">
-            <a href="https://wa.me/919995000000?text=Hello%20Craft%20Event%20Management%2C%20I%20would%20like%20to%20enquire%20about%20planning%20our%20wedding." target="_blank" rel="noreferrer">
+            <a href="https://wa.me/917306152083?text=Hello%20PS%20Three%20Wedding%20Stories%2C%20I%20would%20like%20to%20enquire%20about%20planning%20our%20wedding." target="_blank" rel="noreferrer">
               Connect on WhatsApp
             </a>
             <span />
-            <a href="https://instagram.com/craftevents.co" target="_blank" rel="noreferrer">
-              @craftevents.co
+            <a href="https://instagram.com/psthree.weddings" target="_blank" rel="noreferrer">
+              @psthree.weddings
             </a>
           </div>
         </div>
@@ -1791,44 +1620,49 @@ export default function App() {
       <footer className="footer">
         <div className="footer-top">
           <div className="footer-brand">
-            <a href="#home" className="brand">
-              CRAFT<span>EVENT MANAGEMENT</span>
+            <a href="#home" className="brand" aria-label="PS Three Wedding Stories">
+              <img
+                src="/image/ps-three-logo.png"
+                alt="PS Three Wedding Stories"
+                className="brand-logo brand-logo--footer"
+              />
             </a>
             <p>
-              Crafting moments that last forever through thoughtful design, flawless production and extraordinary celebration.
+              Preserving moments that last forever through candid photography, cinematic wedding films and timeless storytelling.
             </p>
           </div>
           <div className="footer-column">
             <p className="footer-label">Explore</p>
             <a href="#about">Our philosophy</a>
             <a href="#wedding-films">Films & reels</a>
-            <a href="#experiences">Experiences</a>
-            <a href="#our-stories">Celebrations</a>
+            <a href="#experiences">Photography</a>
+            <a href="#our-stories">Gallery</a>
             <a href="#destinations">Destinations</a>
           </div>
           <div className="footer-column">
-            <p className="footer-label">Weddings</p>
-            <a href="#experiences">Luxury weddings</a>
-            <a href="#experiences">Destination weddings</a>
-            <a href="#experiences">Stage & floral design</a>
-            <a href="#experiences">Reception production</a>
+            <p className="footer-label">Services</p>
+            <a href="#experiences">Weddings & engagements</a>
+            <a href="#experiences">Baptisms & naming ceremonies</a>
+            <a href="#experiences">Corporate & private events</a>
+            <a href="#experiences">Fashion shoots</a>
           </div>
           <div className="footer-column footer-contact">
             <p className="footer-label">Enquiries</p>
-            <a href="mailto:hello@craftevents.example">hello@craftevents.example</a>
-            <a href="https://wa.me/919995000000?text=Hello%20Craft%20Event%20Management%2C%20I%20would%20like%20to%20enquire%20about%20planning%20our%20wedding." target="_blank" rel="noreferrer">
-              WhatsApp · +91 99950 00000
+            <a href="mailto:hello@psthreeweddings.example">hello@psthreeweddings.example</a>
+            <a href="tel:+917306152083">Call · +91 73061 52083</a>
+            <a href="https://wa.me/917306152083?text=Hello%20PS%20Three%20Wedding%20Stories%2C%20I%20would%20like%20to%20enquire%20about%20planning%20our%20wedding." target="_blank" rel="noreferrer">
+              WhatsApp · +91 73061 52083
             </a>
             <p>Kerala, India · Worldwide</p>
-            <a className="social" href="https://instagram.com/craftevents.co" target="_blank" rel="noreferrer">
-              <InstagramIcon /> @craftevents.co
+            <a className="social" href="https://instagram.com/psthree.weddings" target="_blank" rel="noreferrer">
+              <InstagramIcon /> @psthree.weddings
             </a>
           </div>
         </div>
-        <div className="footer-wordmark">CRAFT</div>
+        <div className="footer-wordmark">PSTHREE</div>
         <div className="footer-bottom">
-          <span>© {new Date().getFullYear()} Craft Event Management</span>
-          <span>Crafting moments that last forever.</span>
+          <span>© {new Date().getFullYear()} PS Three Wedding Stories</span>
+          <span>Creating moments that last forever.</span>
           <a href="#home">Back to top ↑</a>
         </div>
       </footer>
@@ -1850,7 +1684,7 @@ export default function App() {
             </div>
             <div className="lightbox-caption">
               <div>
-                <span>{activeStory.place}</span>
+                <span>PS Three Wedding Stories</span>
                 <h4>{activeStory.title}</h4>
               </div>
               <button
@@ -1858,11 +1692,11 @@ export default function App() {
                 type="button"
                 onClick={() => {
                   setActiveStory(null)
-                  setFormData((prev) => ({ ...prev, message: `Inquiring about ${activeStory.title} (${activeStory.place})` }))
+                  setFormData((prev) => ({ ...prev, message: `Inquiring about ${activeStory.title}` }))
                   setPlannerOpen(true)
                 }}
               >
-                Enquire about this celebration
+                Enquire about this shoot
               </button>
             </div>
           </div>
@@ -1905,16 +1739,16 @@ export default function App() {
             >
               Close ✕
             </button>
-            <p className="eyebrow" style={{ marginBottom: '10px' }}>Craft Event Management</p>
-            <h3>Plan Your Wedding</h3>
+            <p className="eyebrow" style={{ marginBottom: '10px' }}>PS Three Wedding Stories</p>
+            <h3>Book Your Wedding Shoot</h3>
             <p>
-              Tell us about your celebration. Our creative directors and event producers will curate a bespoke concept for your special day.
+              Tell us about your wedding. Our photographers and filmmakers will curate a bespoke coverage plan for your special day.
             </p>
 
             {plannerSubmitted ? (
               <div className="modal-success">
                 <h4>Thank You</h4>
-                <p>Your details have been recorded and WhatsApp has been initiated. Our wedding curation team will be in touch shortly.</p>
+                <p>Your details have been recorded and WhatsApp has been initiated. Our photography & film team will be in touch shortly.</p>
                 <button
                   type="button"
                   className="button button--dark"
@@ -1972,10 +1806,10 @@ export default function App() {
                       value={formData.service}
                       onChange={(e) => setFormData({ ...formData, service: e.target.value })}
                     >
-                      <option>Luxury Wedding Celebrations</option>
-                      <option>Destination Weddings</option>
-                      <option>Wedding Stage & Floral Design</option>
-                      <option>Reception & Entertainment</option>
+                      <option>Weddings & Engagements</option>
+                      <option>Baptisms & Naming Ceremonies</option>
+                      <option>Corporate & Private Events</option>
+                      <option>Fashion Shoots</option>
                     </select>
                   </div>
                   <div className="form-group">
